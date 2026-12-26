@@ -1,32 +1,123 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chronicle Tachometer</title><link rel="stylesheet" href="style.css"></head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0761: Chronicle Tachometer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
 <body>
-<div id="wrap">
-<canvas id="game" width="960" height="600" tabindex="0" aria-label="Chronicle Tachometer game board"></canvas>
-<div id="menu"></div>
-</div>
-<script src="js/config.js"></script>
-<script src="js/settings.js"></script>
-<script src="js/state.js"></script>
+  <div id="app-shell">
+    <canvas id="game-canvas" width="1100" height="680"></canvas>
 
-<script src="js/render.js"></script>
-<script src="js/dial.js"></script>
-<script src="js/gears.js"></script>
-<script src="js/mouse.js"></script>
-<script src="js/keys.js"></script>
-<script src="js/seals.js"></script>
-<script src="js/redline.js"></script>
-<script src="js/hud.js"></script>
+    <!-- Main Menu -->
+    <section id="menu-screen" class="overlay-panel active">
+      <div class="manuscript-card">
+        <div class="wax-seal">G0761</div>
+        <h1 class="title">Chronicle Tachometer</h1>
+        <p class="subtitle">Govern the parchment-seal shafts. Spare the flywheels. Outlast the fading marginalia ink.</p>
+        <div class="menu-buttons">
+          <button id="btn-play" class="btn primary">Play</button>
+          <button id="btn-how-to-play" class="btn">How to Play</button>
+          <button id="btn-settings" class="btn">Settings</button>
+          <button id="btn-exit" class="btn danger">Exit</button>
+        </div>
+      </div>
+    </section>
 
-<script src="js/rings.js"></script>
-<script src="js/blots.js"></script>
+    <!-- Level Select -->
+    <section id="level-screen" class="overlay-panel">
+      <div class="manuscript-card wide">
+        <h2>Select Manuscript Folio</h2>
+        <p class="subtitle">Complete each folio to unseal the next mechanism.</p>
+        <div id="level-grid" class="level-grid"></div>
+        <div class="panel-actions">
+          <button id="btn-level-back" class="btn">Back to Menu</button>
+        </div>
+      </div>
+    </section>
 
-<script src="js/pause.js"></script>
-<script src="js/warning.js"></script>
-<script src="js/screens.js"></script>
-<script src="js/main.js"></script>
-<script src="js/menu.js"></script>
+    <!-- Settings -->
+    <section id="settings-screen" class="overlay-panel">
+      <div class="manuscript-card">
+        <h2>Scriptorium Settings</h2>
+        <div class="setting-row">
+          <label for="setting-brightness">Brightness (<span id="val-brightness">100%</span>)</label>
+          <input id="setting-brightness" type="range" min="60" max="140" value="100" />
+        </div>
+        <div class="setting-row">
+          <label for="setting-sensitivity">Key Sensitivity (<span id="val-sensitivity">1.0x</span>)</label>
+          <input id="setting-sensitivity" type="range" min="0.5" max="2.5" step="0.1" value="1.0" />
+        </div>
+        <div class="setting-row checkbox-row">
+          <label for="setting-sound">Mechanical Audio</label>
+          <input id="setting-sound" type="checkbox" checked />
+        </div>
+        <div class="setting-row checkbox-row">
+          <label for="setting-hints">Show Manuscript Hints</label>
+          <input id="setting-hints" type="checkbox" checked />
+        </div>
+        <div class="panel-actions">
+          <button id="btn-reset-progress" class="btn danger">Reset Progress</button>
+          <button id="btn-settings-back" class="btn primary">Save &amp; Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Play -->
+    <section id="howto-screen" class="overlay-panel">
+      <div class="manuscript-card wide">
+        <h2>How to Play</h2>
+        <div class="howto-grid">
+          <div class="howto-block">
+            <h3>Objective</h3>
+            <p>Keep the coupled flywheels below their <strong>redline limit</strong> while transferring momentum to the neighboring puzzle rings until the folio seal completes.</p>
+          </div>
+          <div class="howto-block">
+            <h3>Controls</h3>
+            <ul>
+              <li><strong>A / D</strong> or <strong>Left / Right</strong>: Govern shaft speed (decrease / increase)</li>
+              <li><strong>Space</strong> or <strong>Mouse Click</strong>: Engage parchment-seal brake</li>
+              <li><strong>1 / 2</strong> or <strong>Tab</strong>: Switch active lane (Level 2)</li>
+              <li><strong>R</strong>: Instant restart &nbsp;|&nbsp; <strong>Esc</strong>: Pause</li>
+            </ul>
+          </div>
+          <div class="howto-block">
+            <h3>Hazards</h3>
+            <p><strong>Redline Overheat:</strong> Exceeding the redline fills the overheat gauge. <strong>Fading Marginalia Ink:</strong> Ink tendrils creep inward; clear them by aligning puzzle rings or pulsing the brake.</p>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-howto-back" class="btn primary">Back to Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause / Result Overlay -->
+    <section id="result-screen" class="overlay-panel">
+      <div class="manuscript-card">
+        <h2 id="result-title">Folio Complete</h2>
+        <p id="result-message" class="subtitle"></p>
+        <div class="panel-actions">
+          <button id="btn-result-next" class="btn primary">Next Level</button>
+          <button id="btn-result-retry" class="btn">Restart (R)</button>
+          <button id="btn-result-menu" class="btn">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exit Screen -->
+    <section id="exit-screen" class="overlay-panel">
+      <div class="manuscript-card">
+        <h2>Chronicle Closed</h2>
+        <p class="subtitle">The manuscript is sealed. You may close this browser tab or return to the title.</p>
+        <div class="panel-actions">
+          <button id="btn-exit-return" class="btn primary">Return to Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
 </body>
 </html>
