@@ -4,3 +4,5 @@ canvas:focus-visible{outline:3px solid #d8a833}
 #wrap{position:relative;line-height:0}
 #menu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2%;overflow:auto;background:#1d2545;color:#e9ddb8;font:18px/1.4 Palatino,"Book Antiqua",serif}
 #menu[hidden]{display:none}
+#menu h1,#menu h2,#menu p{margin:0;color:#e7c35a;text-align:center}
+#menu button{min-width:220px;padding:6px 16px;font:inherit;background:#e9ddb8;color:#2b1d14;border:3px double #b98a1e;cursor:pointer}
