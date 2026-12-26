@@ -16,3 +16,6 @@ Hold each needle in its green band until every wax seal is full. You lose if a w
 | Mouse wheel | Fine adjust selected |
 | Click a blot | Scrape it away |
 | P / R / Enter | Pause / restart / continue |
+
+## Test
+`node tests/solvable.js`
