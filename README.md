@@ -7,3 +7,12 @@ Open `index.html` in a browser. No build step or server.
 
 ## Goal
 Hold each needle in its green band until every wax seal is full. You lose if a wheel stays past redline (100) for 1.5 s or the ink runs out. Changing one governor also moves its neighbours.
+
+## Controls
+| Input | Action |
+|---|---|
+| Click left / right half of a dial | Lower / raise governor |
+| Arrows or WASD, 1–6 | Select and adjust (Shift = fine) |
+| Mouse wheel | Fine adjust selected |
+| Click a blot | Scrape it away |
+| P / R / Enter | Pause / restart / continue |
