@@ -19,3 +19,6 @@ Hold each needle in its green band until every wax seal is full. You lose if a w
 
 ## Test
 `node tests/solvable.js`
+
+## Menu
+Play opens level select (later levels unlock as you win). Settings has brightness, key and mouse sensitivity. Esc returns to the menu.
