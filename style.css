@@ -6,3 +6,7 @@ canvas:focus-visible{outline:3px solid #d8a833}
 #menu[hidden]{display:none}
 #menu h1,#menu h2,#menu p{margin:0;color:#e7c35a;text-align:center}
 #menu button{min-width:220px;padding:6px 16px;font:inherit;background:#e9ddb8;color:#2b1d14;border:3px double #b98a1e;cursor:pointer}
+#menu button:disabled{opacity:.45;cursor:not-allowed}
+#menu button:focus-visible{outline:3px solid #fff}
+#menu label{display:flex;gap:10px;align-items:center}
+#menu p.help{color:#e9ddb8;font-size:clamp(11px,1.7vw,17px);max-width:90%}
